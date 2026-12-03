@@ -525,7 +525,7 @@ footer button{font-family:inherit;font-size:1em;background:none;border:none;colo
    ACTIVES: edit the table in the HTML above; only list actives whose
    Malaysian Pesticides Board registration.
    =================================================================== */
-const APP_VERSION='2026.1110.1';
+const APP_VERSION='2026.1203.3';
 const LANGS=['zh','en','ms'];
 const LANG_LABEL={zh:'中文',en:'English',ms:'Malay'};
 /* font size: 4 steps, persisted; base already differs by language */
@@ -655,7 +655,7 @@ const S={
 'pl.act.fung':{zh:'烂斑是疫霉引起的，杀菌剂请按 <a href="https://stanleywoosweeleong.github.io/duriantrunkdiseases/" target="_blank" rel="noopener">榴莲树干病辨症</a> 软件里的疫霉方案（亚磷酸盐、甲霜灵等）。',en:'The lesion is Phytophthora; choose the fungicide from the Phytophthora plan in the <a href="https://stanleywoosweeleong.github.io/duriantrunkdiseases/" target="_blank" rel="noopener">Durian Trunk Disease Triage</a> tool (phosphonate, metalaxyl etc.).',ms:'Luka reput itu Phytophthora; pilih racun kulat daripada pelan Phytophthora dalam perisian <a href="https://stanleywoosweeleong.github.io/duriantrunkdiseases/" target="_blank" rel="noopener">Durian Trunk Disease Triage</a> (fosfonat, metalaxyl dll.).'},
 'id.b.6':{zh:'越南榴莲上的研究：Xyleborus similis 蛀树干和树头；Xyleborus fornicatus 蛀枝条，多在采果之后。马来西亚的记录还有 Platypus cupulatus。',en:'On durian in Vietnam: Xyleborus similis bores the trunk and trunk base; Xyleborus fornicatus bores the branches, mostly after harvest. Malaysian records also list Platypus cupulatus.',ms:'Pada durian di Vietnam: Xyleborus similis mengorek batang dan pangkal batang; Xyleborus fornicatus mengorek dahan, kebanyakannya selepas tuaian. Rekod Malaysia juga menyenaraikan Platypus cupulatus.'},
 'id.l.5':{"zh": "用药：可用药中证据较好的是甲氨基阿维菌素苯甲酸盐。泰国榴莲试验用的是吡虫啉类喷树干，但吡虫啉未获欧盟批准，本软件不列出。其他说法先看有没有在榴莲上的试验。详见 Durian IPM。", "en": "Chemicals: of the allowed products, the better evidence is for emamectin benzoate. The Thai durian trial used imidacloprid-type trunk sprays, but imidacloprid is not EU-approved, so this app does not list it. For any other claim, ask whether it was tested on durian. See Durian IPM.", "ms": "Racun: antara produk yang dibenarkan, bukti lebih baik ialah untuk emamectin benzoate. Ujian durian Thailand menggunakan semburan batang jenis imidacloprid, tetapi imidacloprid tidak diluluskan EU, jadi aplikasi ini tidak menyenaraikannya. Untuk dakwaan lain, tanya sama ada ia diuji pada durian. Lihat Durian IPM."},
-'tb.ema':{"en": "Fruiting-season trunk spray in the Vietnamese durian program; also by trunk injection, which cut new shot-hole-borer attacks on California sycamores by about two-thirds over 4 years. The only allowed product tested on the Euwallacea fornicatus group itself", "zh": "越南榴莲方案在结果期用它喷树干；也可树干注射——美国加州悬铃木注射后 4 年内新侵害减少约三分之二。唯一在 Euwallacea fornicatus 类群本身上试过的可用药", "ms": "Semburan batang musim berbuah dalam program durian Vietnam; juga melalui suntikan batang, yang mengurangkan serangan baru pengorek lubang pada pokok sycamore California kira-kira dua pertiga dalam 4 tahun. Satu-satunya produk dibenarkan yang diuji pada kumpulan Euwallacea fornicatus sendiri"},
+'tb.ema':{"en": "Fruiting-season trunk spray in the Vietnamese durian program; also by trunk injection, which cut new shot-hole-borer attacks on California sycamores by about two-thirds over 4 years. The only allowed product tested on the Euwallacea fornicatus group itself. Spray window in that program: fruit set to 30 days before harvest. Highly toxic to bees — not in flowering", "zh": "越南榴莲方案在结果期用它喷树干；也可树干注射——美国加州悬铃木注射后 4 年内新侵害减少约三分之二。唯一在 Euwallacea fornicatus 类群本身上试过的可用药。该方案的喷药时段：坐果后到采前 30 天。对蜂高毒，花期不用", "ms": "Semburan batang musim berbuah dalam program durian Vietnam; juga melalui suntikan batang, yang mengurangkan serangan baru pengorek lubang pada pokok sycamore California kira-kira dua pertiga dalam 4 tahun. Satu-satunya produk dibenarkan yang diuji pada kumpulan Euwallacea fornicatus sendiri. Tempoh semburan dalam program itu: buah menjadi hingga 30 hari sebelum tuaian. Sangat toksik kepada lebah — jangan semasa berbunga"},
 'pl.time.h':{zh:'什么时候喷：越南榴莲园的试验',en:'When to spray: a durian trial from Vietnam',ms:'Bila menyembur: ujian durian dari Vietnam'},
 'pl.time.1':{zh:'按小蠹来袭的时机喷，不按日历：采果后喷一次，每次抽新梢喷一次，开花期一次，坐果后到采前 30 天再喷两次。',en:'Spray at the times the beetles attack, not by the calendar: once right after harvest, once at each new flush, once at flowering, and twice from fruit set until 30 days before harvest.',ms:'Sembur pada masa kumbang menyerang, bukan ikut kalendar: sekali sejurus selepas tuaian, sekali pada setiap pucuk baru, sekali semasa berbunga, dan dua kali dari buah menjadi hingga 30 hari sebelum tuaian.'},
 'pl.time.2':{zh:'剪掉有虫的枝条带出园外；用灯光诱杀成虫（灯放在离树远一点的地方）。',en:'Cut out attacked branches and take them out of the orchard; use light traps for the adult beetles (set them away from the trees).',ms:'Potong dahan yang diserang dan bawa keluar dari kebun; guna perangkap lampu untuk kumbang dewasa (letak jauh dari pokok).'},
@@ -850,8 +850,11 @@ let lang=(LANGS.includes(urlLang)?urlLang:null)||localStorage.getItem('borer.lan
 if(urlLang&&LANGS.includes(urlLang))localStorage.setItem('borer.lang',urlLang);
 let ans={};
 let curGrade=null;
+/* Permethrin (3A21) and fipronil (2B) fail the EU/China screen: pending re-sprays saved under them become pyrethroid 3A. */
+const LEGACY={'3A21':'3A','2B':'3A'};
 let db=load();
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{trees:[]}}catch(e){return{trees:[]}}}
+function load(){let d;try{d=JSON.parse(localStorage.getItem(KEY))||{trees:[]}}catch(e){d={trees:[]}}
+  (d.trees||[]).forEach(tr=>(tr.ev||[]).forEach(e=>{if(e.k==='respray'&&!e.done&&LEGACY[e.g])e.g=LEGACY[e.g]}));return d}
 function save(){localStorage.setItem(KEY,JSON.stringify(db))}
 function t(k){const o=S[k];return o?(o[lang]||o.zh):k}
 
@@ -1027,7 +1030,7 @@ function toggleTree(id){const tr=db.trees.find(x=>x.id===id);tr.open=!tr.open;sa
 function markEv(id,i){const tr=db.trees.find(x=>x.id===id);tr.ev[i].done=!tr.ev[i].done;save();renderTrees();}
 function newRound(id){const tr=db.trees.find(x=>x.id===id);toggleAdd(true);
   document.getElementById('fName').value=tr.name;setRadio('fGrade','g',tr.grade);
-  const last=[...tr.ev].reverse().find(e=>e.k==='respray'||e.k==='spray');setRadio('fGroup','v',last?(last.g in INTERVAL?last.g:'3A'):'3A');
+  const last=[...tr.ev].reverse().find(e=>e.k==='respray'||e.k==='spray');const lg=last?(LEGACY[last.g]||last.g):'3A';setRadio('fGroup','v',document.querySelector('#fGroup button[data-v="'+lg+'"]')?lg:'3A');
   document.getElementById('fDate').value=today();window.scrollTo(0,0);document.getElementById('fName').focus();}
 function delTree(id){if(!confirm(t('sc.delq')))return;db.trees=db.trees.filter(x=>x.id!==id);save();renderTrees();}
 function clearAll(){db={trees:[]};save();renderTrees();}
